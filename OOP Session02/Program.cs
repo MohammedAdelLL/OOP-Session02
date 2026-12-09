@@ -4,6 +4,17 @@ namespace OOP_Session02
 {
     internal class Program
     {
+        public static void ProcessPayment(PaymentMethod method, decimal amount)
+        {
+            if (method == null)
+            {
+                Console.WriteLine("Invalid payment method.");
+                return;
+            }
+
+            bool success = method.Charge(amount);
+            Console.WriteLine($"{method.GetType().Name} | Charge {amount}: {(success ? "Success" : "Failed")} | Remaining Balance: {method.Balance}");
+        }
         static void Main(string[] args)
         {
             #region Q01
@@ -138,8 +149,15 @@ namespace OOP_Session02
                     return new StandardShipment(trackingCode, description, weight, deliveryFee, destination);
 
                     #endregion
+                    #region Session Task
+                    PaymentMethod creditCard = new CreditCard(initialBalance: 500m, creditLimit: 300m);
+                    PaymentMethod debitCard = new DebitCard(initialBalance: 500m);
+
+                    ProcessPayment(creditCard, 700m); 
+                    ProcessPayment(debitCard, 700m);
+                    #endregion
             }
-    
-        }   
+
+        }
     }
 }
